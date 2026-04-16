@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Productivity Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f4f4f9; }
+        .container { width: 50%; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Productivity Analytics</h1>
+        <hr>
+        <canvas id="prodChart"></canvas>
+    </div>
+
+    <script>
+        async function loadChart() {
+            const res = await fetch('http://localhost:5000/api/stats');
+            const data = await res.json();
+
+            const labels = data.map(d => d.category);
+            const values = data.map(d => d.total_time);
+
+            new Chart(document.getElementById('prodChart'), {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Seconds Spent',
+                        data: values,
+                        backgroundColor: ['#28a745', '#ffc107', '#dc3545'] // Green, Yellow, Red
+                    }]
+                }
+            });
+        }
+        loadChart();
+    </script>
+</body>
+</html>
